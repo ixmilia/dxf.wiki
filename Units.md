@@ -1,4 +1,3 @@
-# Units
 Units like meters, millimeters, and degrees give a meaning to numbers.
 The number 1.82 could mean 1.82m or 1.82mm. Without a unit it is the developers (or users) repsonsibility to guess the meaning.
 When the unit is obvious (I'm 1.82 tall), this may not be a problem. However, when users from different countries and automated algorithms work on a DXF drawing, units become important.
