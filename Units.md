@@ -48,7 +48,16 @@ Essentially, this is the opposite direction - convert all values to the target u
 
 ```csharp
     DxfFile dxf = new DxfFile();
-    dxf.Header.DefaultDrawingUnits = DxfUnits.Feet;
-    dxf.Entities.Add( ... ) // use feet here
+
+    dxf.Header.Version = DxfAcadVersion.R2013; // default version does not support units
+    dxf.Header.DrawingUnits = DxfDrawingUnits.Metric;
+    dxf.Header.DefaultDrawingUnits = DxfUnits.Centimeters;
+    dxf.Header.UnitFormat = DxfUnitFormat.Decimal;
+    dxf.Header.UnitPrecision = 3;
+    dxf.Header.DimensionUnitFormat = DxfUnitFormat.Decimal;
+    dxf.Header.DimensionUnitToleranceDecimalPlaces = 3;
+
+    // define a circle with 4 cm radius
+    dxf.Entities.Add(new DxfCircle(new DxfPoint(0,0,0), 4.0))
     dxf.Save(...);
 ```
