@@ -56,6 +56,7 @@ Essentially, this is the opposite direction - convert all values to the target u
     dxf.Header.UnitPrecision = 3;
     dxf.Header.DimensionUnitFormat = DxfUnitFormat.Decimal;
     dxf.Header.DimensionUnitToleranceDecimalPlaces = 3;
+    dxf.Header.AlternateDimensioningScaleFactor = 0.0394;
 
     // define a circle with 4 cm radius
     dxf.Entities.Add(new DxfCircle(new DxfPoint(0,0,0), 4.0))
